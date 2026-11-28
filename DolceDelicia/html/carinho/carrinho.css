@@ -1,0 +1,132 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+
+
+
+.carrinho{
+    margin: 50px 0 30px;
+    font-family: 'Fredoka One', cursive;
+    text-align: center;
+    font-size: 45px;
+}
+
+.carrinho-conteudo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+}
+
+.carrinho-conteudo .design {
+    width: 100%;
+    margin-top: 0;
+    align-items: center;
+}
+
+.resumo-carrinho {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 30px;
+    border-left: 1px solid #C14040;
+    box-sizing: border-box;
+}
+
+.tituloRes{
+    font-family: 'DM Serif Display', serif;
+}
+.valorP{
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Serif Display', serif;
+}
+
+.whatsapp-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(100%, 360px);
+    min-height: 60px;
+    margin-top: 36px;
+    padding: 16px 28px;
+    border-radius: 12px;
+    background-color: #25D366;
+    color: #fff;
+    font-family: 'Roboto Serif', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp-order svg {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.whatsapp-order:hover {
+    background-color: #1DA851;
+    transform: translateY(-2px);
+}
+
+.whatsapp-order:focus-visible {
+    outline: 3px solid #128C45;
+    outline-offset: 3px;
+}
+
+.whatsapp-order[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .carrinho-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo-carrinho {
+        border-left: 0;
+        border-top: 1px solid #C14040;
+    }
+}
+
+
+.adicionar {
+    gap: 12px;
+}
+
+/* espaço entre os controles de quantidade e o botão Remover */
+button.adicionar {
+    margin-top: 14px;
+}
+
+.adicionar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: white;
+    color: #FF0000;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform 0.15s ease;
+}
+
+.adicionar button:hover {
+    transform: scale(1.1);
+}
+
+.adicionar button:hover {
+    transform: scale(1.1);
+}

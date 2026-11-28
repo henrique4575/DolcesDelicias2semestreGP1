@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif&display=swap');
+
+.titulo {
+    margin-top: 65px;
+    text-align: center;
+    align-items: center;
+    font-family: 'Fredoka One', cursive;
+}
+
+.design {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.designfotter {
+    margin-bottom: 65px;
+}
+
+.cardP {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 300px;
+    min-height: 430px;
+    height: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    background-color: #FFDDAC;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-family: Arial, sans-serif;
+    border: 2px solid #C14040;
+}
+
+    .imagemprodutos {
+        width: 260px;
+        height: 210px;
+        object-fit: cover;
+        border-radius: 30px;
+        flex-shrink: 0;
+        border-color: #FDB44D;
+        border-style: solid;
+        border-width: 1.7px ;
+    }
+
+.nomeproduto {
+    -webkit-text-stroke: 0.7px;
+    font-weight: 900;
+    margin: 20px 0;
+    color: #BA3333;
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.2;
+    width: 100%;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    font-family: 'Roboto Serif', serif;
+
+}
+
+.preco {
+    margin-top: auto;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 155px;
+    min-height: 45px;
+    flex-shrink: 0;
+    color: #FDB44D;
+    background-color: white;
+    font-family: 'Roboto Serif', serif;
+    font-size: 30px;
+    border-radius: 15px;
+    font-family: 'Roboto Serif', serif;
+
+}
+
+.adicionar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto Serif', serif;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 20px;
+    background-color: #FF0000;
+    width: 240px;
+    min-height: 34px;
+    flex-shrink: 0;
+}
+
+
+.adicionar {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.adicionar:hover {
+    transform: scale(1.05);
+    background-color: #d90000;
+}
+
+.adicionar:active {
+    transform: scale(0.95);
+}
+
+.animar-botao {
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.cart-img.animar-carrinho {
+    animation: balancar 0.5s ease;
+}
+
+@keyframes balancar {
+    0%, 100% { transform: rotate(0) scale(1); }
+    25%      { transform: rotate(-15deg) scale(1.2); }
+    75%      { transform: rotate(15deg) scale(1.2); }
+}

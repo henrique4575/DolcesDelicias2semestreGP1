@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolce Delícia | Contato</title>
+    <link rel="stylesheet" href="carrinho.css">
+    <link rel="stylesheet" href="carinhoglobal.css">
+</head>
+
+<body data-page="contato">
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+        <button class="drawer-close" id="drawerClose" aria-label="Fechar menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <nav class="drawer-menu">
+            <a href="../Home/index.html" class="drawer-link" data-page="inicio">Início</a>
+            <a href="../Produto/index.html" class="drawer-link" data-page="produtos">Produtos</a>
+            <a href="../Unidades/index.html" class="drawer-link" data-page="unidades">Unidades</a>
+            <a href="index.html" class="drawer-link" data-page="contato">Contato</a>
+            <a href="../Duvidas/index.html" class="drawer-link" data-page="duvidas">Dúvidas</a>
+        </nav>
+        <div class="drawer-footer">
+            <button class="btn-login drawer-btn-login">Login ADM</button>
+        </div>
+    </aside>
+
+    <header class="navbar">
+        <div class="navbar-logo">
+            <img src="../../global/imgGlobal/logo.png" alt="Dolce Delícia" class="logo-img">
+        </div>
+
+        <nav class="navbar-menu">
+            <a href="../Home/index.html" class="nav-link" data-page="inicio">Início</a>
+            <a href="../Produto/index.html" class="nav-link" data-page="produtos">Produtos</a>
+            <a href="../Unidades/index.html" class="nav-link" data-page="unidades">Unidades</a>
+            <a href="index.html" class="nav-link" data-page="contato">Contato</a>
+            <a href="../Duvidas/index.html" class="nav-link" data-page="duvidas">Dúvidas</a>
+        </nav>
+
+        <div class="navbar-actions">
+            <button class="btn-login btn-login-desktop">Login ADM</button>
+            <a href="#" class="cart-icon">
+                <img src="../../global/imgGlobal/carrinho.png" alt="Carrinho" class="cart-img">
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="carrinho">Carrinho</h1>
+
+        <div class="carrinho-conteudo">
+            <section class="design" aria-label="Produtos do carrinho">
+            </section>
+
+            <section class="resumo-carrinho">
+                <h1 class="tituloRes">Resumo</h1>
+                <div class="valorP">
+                    <h2>Valor Final:</h2>
+                    <h2 id="valorfinal"></h2>
+                </div>
+                <a class="whatsapp-order" id="whatsapp-order" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.55 0 .2 5.35.2 11.93c0 2.1.55 4.15 1.6 5.96L.1 24l6.27-1.64a11.9 11.9 0 0 0 5.75 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.54-8.42ZM12.13 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                    </svg>
+                    <span>Ir para o WhatsApp</span>
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo-col">
+                <img src="../../global/imgGlobal/logo.png"  alt="Dolce Delícia" class="footer-logo">
+                <div class="footer-social">
+                    <a href="https://wa.me/5545998064748" target="_blank" rel="noopener noreferrer" class="social-link whatsapp" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/dolcedeliciasoficial/" target="_blank" rel="noopener noreferrer" class="social-link instagram" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/dolcedeliciasoficial/" target="_blank" rel="noopener noreferrer" class="social-link facebook" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-contato">
+                <p class="footer-title">Contato</p>
+                <p class="footer-item"><span class="footer-icon">📞</span> (45) 99806-4748</p>
+                <p class="footer-item"><span class="footer-icon">✉</span> dolce.dolce@hotmail.com</p>
+            </div>
+            <div class="footer-slogan">
+                <p>"O sabor completo para todos os momentos do seu dia."</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="copyright-bar">
+        <p>© 2026 Dolce Delícia. Todos os direitos reservados.</p>
+    </div>
+
+    <script src="carrinho.js"></script>
+    <script src="carinhoglobal.js"></script>
+</body>
+
+</html>
