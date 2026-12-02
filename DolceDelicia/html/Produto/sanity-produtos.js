@@ -7,7 +7,7 @@
     const apiBase = (window.DOLCE_API_URL || "").replace(/\/$/, "");
     const sessionKey = "dolce_admin_session";
     const main = document.querySelector(".main-content");
-    const query = '*[_type == "produto" && ativo != false] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl}';
+    const query = '*[_type == "produto" && ativo != false] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl: coalesce(imagem.asset->url, imagemUrl),imagemAssetId: imagem.asset._ref}';
     const queryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(query)}`;
     const defaultImage = "../../html/global/imgGlobal/Fatia de pizza.png";
 
@@ -95,6 +95,15 @@
     function setSession(token) {
         try { if (token) sessionStorage.setItem(sessionKey, token); else sessionStorage.removeItem(sessionKey); }
         catch { /* sessão permanece só nesta página */ }
+    }
+
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+            reader.onerror = () => reject(new Error("Não foi possível ler o arquivo de imagem."));
+            reader.readAsDataURL(file);
+        });
     }
 
     async function api(path, options) {
@@ -237,7 +246,6 @@
         const fields = [
             ["nome", "Nome do produto", "text", product?.nome || ""],
             ["preco", "Preço (R$)", "number", product?.preco ?? ""],
-            ["imagemUrl", "URL da imagem (opcional)", "url", product?.imagemUrl || ""],
             ["descricao", "Descrição (opcional)", "text", product?.descricao || ""]
         ];
         fields.forEach(([name, labelText, type, value]) => {
@@ -251,6 +259,31 @@
             label.append(input);
             form.append(label);
         });
+        const imageLabel = el("label", "", "Foto do produto (JPG ou PNG, até 5 MB)");
+        const imageInput = el("input", "");
+        imageInput.type = "file";
+        imageInput.name = "imagemArquivo";
+        imageInput.accept = "image/jpeg,image/png,.jpg,.jpeg,.png";
+        const imagePreview = el("img", "admin-image-preview");
+        imagePreview.alt = product?.nome ? `Imagem atual de ${product.nome}` : "Prévia da imagem escolhida";
+        imagePreview.hidden = !product?.imagemUrl;
+        if (product?.imagemUrl) imagePreview.src = product.imagemUrl;
+        imageInput.addEventListener("change", () => {
+            const file = imageInput.files?.[0];
+            if (!file) return;
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.hidden = false;
+        });
+        imageLabel.append(imageInput);
+        const imageAssetId = el("input", "");
+        imageAssetId.type = "hidden";
+        imageAssetId.name = "imagemAssetId";
+        imageAssetId.value = product?.imagemAssetId || "";
+        const legacyImageUrl = el("input", "");
+        legacyImageUrl.type = "hidden";
+        legacyImageUrl.name = "imagemUrl";
+        legacyImageUrl.value = product?.imagemAssetId ? "" : (product?.imagemUrl || "");
+        form.append(imageLabel, imagePreview, imageAssetId, legacyImageUrl);
         const locationLabel = el("label", "", "Unidade");
         const select = el("select", "");
         select.name = "unidade";
@@ -273,9 +306,22 @@
         form.addEventListener("submit", async event => {
             event.preventDefault();
             save.disabled = true;
-            const body = Object.fromEntries(new FormData(form).entries());
+            const formData = new FormData(form);
+            const imageFile = formData.get("imagemArquivo");
+            formData.delete("imagemArquivo");
+            const body = Object.fromEntries(formData.entries());
             body.preco = Number(body.preco);
             try {
+                if (imageFile instanceof File && imageFile.size > 0) {
+                    if (imageFile.size > 5 * 1024 * 1024) throw new Error("A imagem deve ter no máximo 5 MB.");
+                    if (!["image/jpeg", "image/png"].includes(imageFile.type)) throw new Error("Escolha uma imagem JPG ou PNG.");
+                    const upload = await api("/api/assets/images", {
+                        method: "POST",
+                        body: JSON.stringify({ filename: imageFile.name, mimeType: imageFile.type, base64: await fileToBase64(imageFile) })
+                    });
+                    body.imagemAssetId = upload.assetId;
+                    body.imagemUrl = "";
+                }
                 await api(product ? `/api/products/${encodeURIComponent(product._id)}` : "/api/products", {
                     method: product ? "PATCH" : "POST", body: JSON.stringify(body)
                 });

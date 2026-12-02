@@ -57,6 +57,15 @@
     border-radius: 8px;
     font: inherit;
 }
+.admin-form input[type="file"] { padding: 0.5rem; background: #fff; }
+.admin-image-preview {
+    width: min(100%, 280px);
+    max-height: 190px;
+    object-fit: cover;
+    border: 1px solid #e5d8c8;
+    border-radius: 10px;
+}
+.admin-image-preview[hidden] { display: none; }
 .admin-primary, .admin-secondary, .admin-danger {
     min-height: 42px;
     padding: 0.6rem 1rem;

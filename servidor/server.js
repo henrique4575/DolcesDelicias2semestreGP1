@@ -46,6 +46,13 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true });
   }
 
+  if (url.pathname === "/api/assets/images" && req.method === "POST") {
+    if (!authorized(req)) return send(res, 401, { error: "Entre como administrador para continuar." });
+    if (!SANITY_WRITE_TOKEN) return send(res, 503, { error: "A API ainda não recebeu o token privado do Sanity." });
+    try { return await uploadImage(req, res); }
+    catch (error) { return send(res, error.status || 500, { error: error.message || "Falha ao enviar a imagem." }); }
+  }
+
   const productPath = url.pathname.match(/^\/api\/products(?:\/([a-zA-Z0-9_-]+))?$/);
   if (productPath) {
     if (!authorized(req)) return send(res, 401, { error: "Entre como administrador para continuar." });
@@ -70,12 +77,12 @@ function send(res, status, value) {
   res.end(JSON.stringify(value));
 }
 
-function readJson(req) {
+function readJson(req, maxBytes = 1024 * 1024) {
   return new Promise((resolve, reject) => {
     let body = "";
     req.on("data", chunk => {
       body += chunk;
-      if (body.length > 1024 * 1024) reject(Object.assign(new Error("A solicitação é muito grande."), { status: 413 }));
+      if (body.length > maxBytes) reject(Object.assign(new Error("A solicitação é muito grande."), { status: 413 }));
     });
     req.on("end", () => {
       try { resolve(JSON.parse(body || "{}")); }
@@ -130,16 +137,61 @@ async function sanityMutation(mutations) {
   return result;
 }
 
+async function uploadImage(req, res) {
+  const body = await readJson(req, 8 * 1024 * 1024);
+  const mimeType = String(body.mimeType || "");
+  const filename = path.basename(String(body.filename || "imagem")).replace(/[^a-zA-Z0-9._-]/g, "_");
+  const base64 = String(body.base64 || "");
+  if (!new Set(["image/jpeg", "image/png"]).has(mimeType)) {
+    throw Object.assign(new Error("Envie uma imagem JPG ou PNG."), { status: 400 });
+  }
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
+    throw Object.assign(new Error("O arquivo de imagem está inválido."), { status: 400 });
+  }
+
+  const file = Buffer.from(base64, "base64");
+  if (!file.length) throw Object.assign(new Error("Selecione uma imagem."), { status: 400 });
+  if (file.length > 5 * 1024 * 1024) throw Object.assign(new Error("A imagem deve ter no máximo 5 MB."), { status: 413 });
+
+  const isJpeg = mimeType === "image/jpeg" && file[0] === 0xff && file[1] === 0xd8 && file[2] === 0xff;
+  const isPng = mimeType === "image/png" && file.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (!isJpeg && !isPng) throw Object.assign(new Error("O conteúdo do arquivo não corresponde a JPG ou PNG."), { status: 400 });
+
+  const uploadUrl = new URL(`https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}/assets/images/${encodeURIComponent(DATASET)}`);
+  uploadUrl.searchParams.set("filename", filename);
+  const response = await fetch(uploadUrl, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${SANITY_WRITE_TOKEN}`, "Content-Type": mimeType },
+    body: file
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = result.error || result.message || "O Sanity recusou o upload.";
+    throw Object.assign(new Error(typeof detail === "string" ? detail : "Confira as permissões do token no Sanity."), { status: response.status >= 500 ? 502 : 400 });
+  }
+
+  const asset = result.document || result;
+  if (!asset._id) throw Object.assign(new Error("O Sanity recebeu o arquivo, mas não retornou o ID da imagem."), { status: 502 });
+  return send(res, 201, { assetId: asset._id, url: asset.url || "" });
+}
+
 function productFrom(body, id) {
   const nome = String(body.nome || "").trim();
   const preco = Number(body.preco);
   const unidade = String(body.unidade || "Matriz").trim();
   const imagemUrl = String(body.imagemUrl || "").trim();
+  const imagemAssetId = String(body.imagemAssetId || "").trim();
   const descricao = String(body.descricao || "").trim();
   if (!nome) throw Object.assign(new Error("Informe o nome do produto."), { status: 400 });
   if (!Number.isFinite(preco) || preco < 0) throw Object.assign(new Error("Informe um preço válido."), { status: 400 });
   if (imagemUrl && !/^https:\/\//i.test(imagemUrl)) throw Object.assign(new Error("A imagem precisa usar um endereço HTTPS."), { status: 400 });
-  return { _id: id, _type: "produto", nome, preco, unidade, descricao, imagemUrl, ativo: body.ativo !== false };
+  const product = { _id: id, _type: "produto", nome, preco, unidade, descricao, ativo: body.ativo !== false };
+  if (imagemAssetId) {
+    product.imagem = { _type: "image", asset: { _type: "reference", _ref: imagemAssetId } };
+  } else if (imagemUrl) {
+    product.imagemUrl = imagemUrl;
+  }
+  return product;
 }
 
 async function createProduct(req, res) {
@@ -154,7 +206,10 @@ async function updateProduct(id, req, res) {
   const product = productFrom(body, id);
   delete product._id;
   delete product._type;
-  const result = await sanityMutation([{ patch: { id, set: product } }]);
+  const patch = { id, set: product };
+  if (body.imagemAssetId) patch.unset = ["imagemUrl"];
+  else if (String(body.imagemUrl || "").trim()) patch.unset = ["imagem"];
+  const result = await sanityMutation([{ patch }]);
   return send(res, 200, { id, result });
 }
 
