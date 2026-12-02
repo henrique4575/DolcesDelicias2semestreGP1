@@ -2,13 +2,11 @@
   "name": "dolce-delicia",
   "version": "1.0.0",
   "private": true,
-  "description": "Atalhos para o painel Sanity Studio (que fica em admin/painel-sanity)",
+  "description": "Site Dolce Delícia e API segura para gerenciar produtos no Sanity",
+  "engines": { "node": ">=18" },
   "scripts": {
-    "postinstall": "npm --prefix admin/painel-sanity install",
-    "dev": "npm --prefix admin/painel-sanity run dev",
+    "dev": "node servidor/server.js",
     "servidor": "node servidor/server.js",
-    "criar-admin": "node servidor/criar-admin.js",
-    "build": "npm --prefix admin/painel-sanity run build",
-    "deploy": "npm --prefix admin/painel-sanity run deploy"
+    "start": "node servidor/server.js"
   }
 }

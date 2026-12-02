@@ -1,3 +1,5 @@
+const globalScriptUrl = document.currentScript && document.currentScript.src;
+
 document.addEventListener("DOMContentLoaded", function () {
     const currentPage = (document.body.dataset.page || "inicio").trim().toLowerCase();
     const normalizeText = function (value) {
@@ -25,6 +27,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const overlay = document.getElementById("overlay");
     const drawerClose = document.getElementById("drawerClose");
     const drawerLinks = document.querySelectorAll(".drawer-link");
+
+    if (currentPage !== "produtos" && globalScriptUrl) {
+        const adminPage = new URL("../../Produto/index.html?admin=1", globalScriptUrl).href;
+        document.querySelectorAll(".btn-login").forEach(function (button) {
+            button.addEventListener("click", function () {
+                window.location.href = adminPage;
+            });
+        });
+    }
 
     function abrirMenu() {
         if (!drawer || !overlay || !hamburger) return;
