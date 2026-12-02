@@ -9,6 +9,8 @@
     const main = document.querySelector(".main-content");
     const query = '*[_type == "produto" && ativo != false] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl: coalesce(imagem.asset->url, imagemUrl),imagemAssetId: imagem.asset._ref}';
     const queryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(query)}`;
+    const adminQuery = '*[_type == "produto"] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl: coalesce(imagem.asset->url, imagemUrl),imagemAssetId: imagem.asset._ref}';
+    const adminQueryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(adminQuery)}`;
     const defaultImage = "../../html/global/imgGlobal/Fatia de pizza.png";
 
     function el(tag, className, text) {
@@ -209,7 +211,7 @@
         content.append(actions, el("p", "admin-status", "Carregando produtos…"));
         panel.append(content);
         try {
-            const response = await fetch(queryUrl, { cache: "no-store" });
+            const response = await fetch(adminQueryUrl, { cache: "no-store" });
             if (!response.ok) throw new Error(`Não foi possível atualizar a lista no Sanity (HTTP ${response.status}).`);
             const data = await response.json();
             if (data.error) throw new Error(data.error.description || data.error.message || "O Sanity não conseguiu carregar os produtos.");
