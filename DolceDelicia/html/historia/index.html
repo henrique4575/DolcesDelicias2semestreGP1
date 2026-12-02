@@ -10,14 +10,44 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="historia">
-<header>
- <div class="bar">
-  <a class="logo" href="../Home/index.html"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
-  <nav aria-label="Principal">
-   <a class="nav-link" data-page="inicio" href="../Home/index.html">Início</a><a class="nav-link" data-page="produtos" href="../Produto/index.html">Produtos</a><a class="nav-link" data-page="unidades" href="../Unidades/index.html">Unidades</a><a class="nav-link" data-page="historia" href="index.html" aria-current="page">História</a><a class="nav-link" data-page="contato" href="../Contato/index.html">Contato</a><a class="nav-link" data-page="duvidas" href="../Duvidas/index.html">Dúvidas</a>
-   <a class="login" href="#"><img src="assets/icons/user.svg" alt="">Login ADM</a>
-  </nav>
-  <a class="cart" href="../carinho/carrinho.html" aria-label="Carrinho"><img src="assets/icons/cart.svg" alt=""></a>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+ <button class="drawer-close" id="drawerClose" aria-label="Fechar menu">×</button>
+ <nav class="drawer-menu" aria-label="Menu principal">
+  <a href="../index.html" class="drawer-link" data-page="inicio">Início</a>
+  <a href="../Produto/index.html" class="drawer-link" data-page="produtos">Produtos</a>
+  <a href="../Unidades/index.html" class="drawer-link" data-page="unidades">Unidades</a>
+  <a href="index.html" class="drawer-link" data-page="historia">História</a>
+  <a href="../Contato/index.html" class="drawer-link" data-page="contato">Contato</a>
+  <a href="../Duvidas/index.html" class="drawer-link" data-page="duvidas">Dúvidas</a>
+ </nav>
+ <div class="drawer-footer">
+  <button class="btn-login drawer-btn-login">Login ADM</button>
+ </div>
+</aside>
+
+<header class="navbar">
+ <div class="navbar-logo">
+  <a href="../index.html" aria-label="Voltar para o início">
+   <img src="../global/imgGlobal/logo.png" alt="Dolce Delícia" class="logo-img">
+  </a>
+ </div>
+ <nav class="navbar-menu" aria-label="Navegação principal">
+  <a href="../index.html" class="nav-link" data-page="inicio">Início</a>
+  <a href="../Produto/index.html" class="nav-link" data-page="produtos">Produtos</a>
+  <a href="../Unidades/index.html" class="nav-link" data-page="unidades">Unidades</a>
+  <a href="index.html" class="nav-link" data-page="historia" aria-current="page">História</a>
+  <a href="../Contato/index.html" class="nav-link" data-page="contato">Contato</a>
+  <a href="../Duvidas/index.html" class="nav-link" data-page="duvidas">Dúvidas</a>
+ </nav>
+ <div class="navbar-actions">
+  <button class="btn-login btn-login-desktop">Login ADM</button>
+  <a href="../carinho/carrinho.html" class="cart-icon" aria-label="Carrinho">
+   <img src="../global/imgGlobal/carrinho.png" alt="" class="cart-img">
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+   <span></span><span></span><span></span>
+  </button>
  </div>
 </header>
 
@@ -92,7 +122,7 @@
 <footer id="contato">
  <div class="foot">
   <div class="foot-brand">
-   <a class="logo" href="../Home/index.html"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
+   <a class="logo" href="../index.html"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
    <div class="social">
     <a href="#" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt=""></a>
     <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a>
