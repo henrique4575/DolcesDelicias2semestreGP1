@@ -7,10 +7,8 @@
     const apiBase = (window.DOLCE_API_URL || "").replace(/\/$/, "");
     const sessionKey = "dolce_admin_session";
     const main = document.querySelector(".main-content");
-    const query = '*[_type == "produto" && ativo != false] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl: coalesce(imagem.asset->url, imagemUrl),imagemAssetId: imagem.asset._ref}';
+    const query = '*[_type == "produto"]{_id,nome,preco,unidade,descricao,imagemUrl,"imagemAssetUrl": imagem.asset->url}';
     const queryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(query)}`;
-    const adminQuery = '*[_type == "produto"]{_id,nome,preco,unidade,descricao,imagemUrl,"imagemAssetUrl": imagem.asset->url,"imagemAssetId": imagem.asset._ref}';
-    const adminQueryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(adminQuery)}`;
     const defaultImage = "../../html/global/imgGlobal/Fatia de pizza.png";
 
     function el(tag, className, text) {
@@ -80,11 +78,18 @@
     async function loadProducts() {
         try {
             const response = await fetch(queryUrl, { cache: "no-store" });
-            if (!response.ok) throw new Error("Não foi possível ler o catálogo do Sanity.");
-            const data = await response.json();
-            renderProducts(data.result || []);
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const apiError = typeof data.error === "string" ? data.error : data.error?.description || data.error?.message || data.message;
+                throw new Error(apiError || `Falha ao consultar o Sanity (HTTP ${response.status}).`);
+            }
+            const products = (data.result || []).map(product => ({
+                ...product,
+                imagemUrl: product.imagemAssetUrl || product.imagemUrl || ""
+            }));
+            renderProducts(products);
         } catch (error) {
-            main.replaceChildren(el("p", "mensagem-produtos", "Não foi possível carregar os produtos agora. Confira se o dataset production1 está público e tente novamente."));
+            main.replaceChildren(el("p", "mensagem-produtos", `Não foi possível carregar os produtos: ${error.message}`));
             console.error(error);
         }
     }
@@ -202,7 +207,7 @@
         content.append(actions, el("p", "admin-status", "Carregando produtos…"));
         panel.append(content);
         try {
-            const response = await fetch(adminQueryUrl, { cache: "no-store" });
+            const response = await fetch(queryUrl, { cache: "no-store" });
             const data = await response.json().catch(() => ({}));
             if (!response.ok) {
                 const apiError = typeof data.error === "string"
