@@ -111,6 +111,7 @@ button {
 }
 /* Carrinho */
 .cart-icon {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -120,6 +121,43 @@ button {
     height: 30px;
 
     object-fit: contain;
+}
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    display: grid;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    place-items: center;
+    box-sizing: border-box;
+    border: 2px solid var(--vermelho);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--vermelho);
+    font: 700 11px/1 Arial, sans-serif;
+}
+.cart-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10001;
+    max-width: min(360px, calc(100vw - 40px));
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: #263b2c;
+    color: #fff;
+    font: 600 15px/1.4 Arial, sans-serif;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.cart-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 /* CONTEÚDO PRINCIPAL */
 .main-content {

@@ -61,6 +61,7 @@
             items.forEach(item => grid.append(productCard(item)));
             main.append(grid);
         });
+        window.atualizarBotoesProdutos?.();
         const lastGrid = main.querySelector(".design:last-child");
         if (lastGrid) lastGrid.classList.add("designfotter");
     }
@@ -181,9 +182,10 @@
         const logout = el("button", "admin-secondary", "Sair");
         logout.type = "button";
         logout.addEventListener("click", async () => {
-            try { await api("/api/logout", { method: "POST" }); } catch {}
+            const logoutRequest = api("/api/logout", { method: "POST" }).catch(() => {});
             setSession("");
-            renderAdminList(panel);
+            panel.closest(".admin-overlay")?.remove();
+            await logoutRequest;
         });
         actions.append(add, logout);
         content.append(actions, el("p", "admin-status", "Carregando produtos…"));

@@ -1,132 +1,186 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Serif&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
 
-
-
-.carrinho{
-    margin: 50px 0 30px;
+.carrinho {
+    margin: 50px 0 32px;
     font-family: 'Fredoka One', cursive;
     text-align: center;
-    font-size: 45px;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
 }
 
 .carrinho-conteudo {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+    align-items: start;
+    gap: 28px;
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto 64px;
 }
 
-.carrinho-conteudo .design {
-    width: 100%;
-    margin-top: 0;
+.lista-carrinho {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.cart-line {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
     align-items: center;
+    gap: 18px;
+    padding: 16px;
+    border: 1px solid #ead8c5;
+    border-radius: 18px;
+    background: #fffaf3;
+    box-shadow: 0 4px 14px rgb(71 42 20 / 8%);
+}
+
+.cart-line-image {
+    display: block;
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 13px;
+    background: #f3e7d9;
+}
+
+.cart-line-info { min-width: 0; }
+.cart-line-name {
+    margin: 0 0 8px;
+    color: #742f2c;
+    font-family: 'Roboto Serif', serif;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.cart-line-unit, .cart-line-subtotal {
+    margin: 4px 0;
+    color: #57463d;
+    font-family: 'Roboto Serif', serif;
+}
+.cart-line-subtotal { font-weight: 700; }
+
+.cart-line-actions {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+}
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+    border: 1px solid #e1cbb5;
+    border-radius: 999px;
+    background: white;
+}
+.quantity-control button {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #a92e2e;
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+.quantity-control button:hover { background: #842020; }
+.quantity-control button:disabled { opacity: 0.45; cursor: not-allowed; }
+.quantity-value {
+    min-width: 28px;
+    text-align: center;
+    font-weight: 700;
+}
+.remove-item {
+    padding: 7px 11px;
+    border: 0;
+    border-radius: 8px;
+    background: #f7e7e3;
+    color: #9b2424;
+    font: 600 0.9rem Arial, sans-serif;
+    cursor: pointer;
+}
+.remove-item:hover { background: #f0d2cd; }
+
+.empty-cart {
+    margin: 0;
+    padding: 30px 24px;
+    border: 1px dashed #d7bda5;
+    border-radius: 16px;
+    color: #67564e;
+    background: #fffaf3;
+    font: 1rem/1.5 Arial, sans-serif;
+    text-align: center;
 }
 
 .resumo-carrinho {
+    position: sticky;
+    top: 24px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 30px;
-    border-left: 1px solid #C14040;
+    align-items: stretch;
+    padding: 24px;
+    border: 1px solid #ead8c5;
+    border-radius: 18px;
+    background: #fffaf3;
+    box-shadow: 0 4px 14px rgb(71 42 20 / 8%);
     box-sizing: border-box;
 }
-
-.tituloRes{
+.tituloRes {
+    margin: 0;
+    color: #4c3027;
     font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
 }
-.valorP{
-    margin-top: 50px;
+.valorP {
     display: flex;
-    align-items: center;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 12px;
+    margin-top: 24px;
     font-family: 'DM Serif Display', serif;
 }
+.valorP h2 { margin: 0; font-size: 1.15rem; }
+#valorfinal { white-space: nowrap; }
 
 .whatsapp-order {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    width: min(100%, 360px);
-    min-height: 60px;
-    margin-top: 36px;
-    padding: 16px 28px;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 24px;
+    padding: 12px 16px;
+    box-sizing: border-box;
     border-radius: 12px;
     background-color: #25D366;
     color: #fff;
     font-family: 'Roboto Serif', serif;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     text-align: center;
+    text-decoration: none;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
+.whatsapp-order svg { width: 24px; height: 24px; flex-shrink: 0; }
+.whatsapp-order:hover { background-color: #1DA851; transform: translateY(-2px); }
+.whatsapp-order:focus-visible { outline: 3px solid #128C45; outline-offset: 3px; }
+.whatsapp-order[aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
 
-.whatsapp-order svg {
-    width: 25px;
-    height: 25px;
-    flex-shrink: 0;
+@media (max-width: 820px) {
+    .carrinho-conteudo { grid-template-columns: minmax(0, 1fr); }
+    .resumo-carrinho { position: static; }
 }
 
-.whatsapp-order:hover {
-    background-color: #1DA851;
-    transform: translateY(-2px);
-}
-
-.whatsapp-order:focus-visible {
-    outline: 3px solid #128C45;
-    outline-offset: 3px;
-}
-
-.whatsapp-order[aria-disabled="true"] {
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-@media (max-width: 768px) {
-    .carrinho-conteudo {
-        grid-template-columns: 1fr;
-    }
-
-    .resumo-carrinho {
-        border-left: 0;
-        border-top: 1px solid #C14040;
-    }
-}
-
-
-.adicionar {
-    gap: 12px;
-}
-
-/* espaço entre os controles de quantidade e o botão Remover */
-button.adicionar {
-    margin-top: 14px;
-}
-
-.adicionar button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border-radius: 50%;
-    background-color: white;
-    color: #FF0000;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
-    transition: transform 0.15s ease;
-}
-
-.adicionar button:hover {
-    transform: scale(1.1);
-}
-
-.adicionar button:hover {
-    transform: scale(1.1);
+@media (max-width: 560px) {
+    .carrinho { margin: 34px 0 24px; }
+    .carrinho-conteudo { width: min(100% - 24px, 480px); gap: 18px; margin-bottom: 40px; }
+    .cart-line { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px; }
+    .cart-line-image { width: 76px; height: 76px; }
+    .cart-line-name { font-size: 1.05rem; }
+    .cart-line-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .resumo-carrinho { padding: 20px; }
 }
