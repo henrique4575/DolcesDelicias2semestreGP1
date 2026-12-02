@@ -9,7 +9,7 @@
     const main = document.querySelector(".main-content");
     const query = '*[_type == "produto" && ativo != false] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl: coalesce(imagem.asset->url, imagemUrl),imagemAssetId: imagem.asset._ref}';
     const queryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(query)}`;
-    const adminQuery = '*[_type == "produto"] | order(unidade asc, nome asc){_id,nome,preco,unidade,descricao,imagemUrl: coalesce(imagem.asset->url, imagemUrl),imagemAssetId: imagem.asset._ref}';
+    const adminQuery = '*[_type == "produto"]{_id,nome,preco,unidade,descricao,imagemUrl,"imagemAssetUrl": imagem.asset->url,"imagemAssetId": imagem.asset._ref}';
     const adminQueryUrl = `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${encodeURIComponent(dataset)}?query=${encodeURIComponent(adminQuery)}`;
     const defaultImage = "../../html/global/imgGlobal/Fatia de pizza.png";
 
@@ -97,15 +97,6 @@
     function setSession(token) {
         try { if (token) sessionStorage.setItem(sessionKey, token); else sessionStorage.removeItem(sessionKey); }
         catch { /* sessão permanece só nesta página */ }
-    }
-
-    function fileToBase64(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
-            reader.onerror = () => reject(new Error("Não foi possível ler o arquivo de imagem."));
-            reader.readAsDataURL(file);
-        });
     }
 
     async function api(path, options) {
@@ -220,7 +211,10 @@
                 throw new Error(apiError || `Não foi possível atualizar a lista no Sanity (HTTP ${response.status}).`);
             }
             if (data.error) throw new Error(typeof data.error === "string" ? data.error : data.error.description || data.error.message || "O Sanity não conseguiu carregar os produtos.");
-            const products = data.result || [];
+            const products = (data.result || []).map(product => ({
+                ...product,
+                imagemUrl: product.imagemAssetUrl || product.imagemUrl || ""
+            }));
             content.querySelector(".admin-status").remove();
             if (!products.length) content.append(el("p", "admin-status", "Ainda não há produtos cadastrados."));
             products.forEach(product => {
@@ -271,18 +265,19 @@
             label.append(input);
             form.append(label);
         });
-        const imageLabel = el("label", "", "Foto do produto (JPG ou PNG, até 5 MB)");
+        const imageLabel = el("label", "", "URL da imagem (opcional)");
         const imageInput = el("input", "");
-        imageInput.type = "file";
-        imageInput.name = "imagemArquivo";
-        imageInput.accept = "image/jpeg,image/png,.jpg,.jpeg,.png";
+        imageInput.type = "url";
+        imageInput.name = "imagemUrl";
+        imageInput.placeholder = "https://exemplo.com/imagem.jpg";
+        imageInput.value = product?.imagemUrl || "";
         const imagePreview = el("img", "admin-image-preview");
         imagePreview.alt = product?.nome ? `Imagem atual de ${product.nome}` : "Prévia da imagem escolhida";
-        imagePreview.hidden = !product?.imagemUrl;
-        if (product?.imagemUrl) imagePreview.src = product.imagemUrl;
+        imagePreview.hidden = !imageInput.value;
+        if (imageInput.value) imagePreview.src = imageInput.value;
         const removeImage = el("button", "admin-secondary admin-remove-image", "Remover imagem");
         removeImage.type = "button";
-        removeImage.hidden = !product?.imagemUrl;
+        removeImage.hidden = !imageInput.value;
         const clearImage = el("input", "");
         clearImage.type = "hidden";
         clearImage.name = "removerImagem";
@@ -292,28 +287,17 @@
             imagePreview.removeAttribute("src");
             imagePreview.hidden = true;
             removeImage.hidden = true;
-            imageAssetId.value = "";
-            legacyImageUrl.value = "";
-            clearImage.value = "true";
+            clearImage.value = product?.imagemUrl ? "true" : "false";
         });
-        imageInput.addEventListener("change", () => {
-            const file = imageInput.files?.[0];
-            if (!file) return;
-            imagePreview.src = URL.createObjectURL(file);
-            imagePreview.hidden = false;
-            removeImage.hidden = false;
+        imageInput.addEventListener("input", () => {
+            const url = imageInput.value.trim();
+            imagePreview.hidden = !url;
+            removeImage.hidden = !url;
+            if (url) imagePreview.src = url;
             clearImage.value = "false";
         });
         imageLabel.append(imageInput);
-        const imageAssetId = el("input", "");
-        imageAssetId.type = "hidden";
-        imageAssetId.name = "imagemAssetId";
-        imageAssetId.value = product?.imagemAssetId || "";
-        const legacyImageUrl = el("input", "");
-        legacyImageUrl.type = "hidden";
-        legacyImageUrl.name = "imagemUrl";
-        legacyImageUrl.value = product?.imagemAssetId ? "" : (product?.imagemUrl || "");
-        form.append(imageLabel, imagePreview, removeImage, clearImage, imageAssetId, legacyImageUrl);
+        form.append(imageLabel, imagePreview, removeImage, clearImage);
         const locationLabel = el("label", "", "Unidade");
         const select = el("select", "");
         select.name = "unidade";
@@ -337,22 +321,10 @@
             event.preventDefault();
             save.disabled = true;
             const formData = new FormData(form);
-            const imageFile = formData.get("imagemArquivo");
-            formData.delete("imagemArquivo");
             const body = Object.fromEntries(formData.entries());
             body.preco = Number(body.preco);
+            if (product && !String(body.imagemUrl || "").trim() && product.imagemUrl) body.removerImagem = "true";
             try {
-                if (imageFile instanceof File && imageFile.size > 0) {
-                    if (imageFile.size > 5 * 1024 * 1024) throw new Error("A imagem deve ter no máximo 5 MB.");
-                    if (!["image/jpeg", "image/png"].includes(imageFile.type)) throw new Error("Escolha uma imagem JPG ou PNG.");
-                    const upload = await api("/api/assets/images", {
-                        method: "POST",
-                        body: JSON.stringify({ filename: imageFile.name, mimeType: imageFile.type, base64: await fileToBase64(imageFile) })
-                    });
-                    body.imagemAssetId = upload.assetId;
-                    body.imagemUrl = "";
-                    body.removerImagem = false;
-                }
                 await api(product ? `/api/products/${encodeURIComponent(product._id)}` : "/api/products", {
                     method: product ? "PATCH" : "POST", body: JSON.stringify(body)
                 });
