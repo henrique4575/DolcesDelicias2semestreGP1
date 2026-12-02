@@ -77,7 +77,7 @@
 
     async function loadProducts() {
         try {
-            const response = await fetch(queryUrl);
+            const response = await fetch(queryUrl, { cache: "no-store" });
             if (!response.ok) throw new Error("Não foi possível ler o catálogo do Sanity.");
             const data = await response.json();
             renderProducts(data.result || []);
@@ -209,8 +209,10 @@
         content.append(actions, el("p", "admin-status", "Carregando produtos…"));
         panel.append(content);
         try {
-            const response = await fetch(queryUrl);
+            const response = await fetch(queryUrl, { cache: "no-store" });
+            if (!response.ok) throw new Error(`Não foi possível atualizar a lista no Sanity (HTTP ${response.status}).`);
             const data = await response.json();
+            if (data.error) throw new Error(data.error.description || data.error.message || "O Sanity não conseguiu carregar os produtos.");
             const products = data.result || [];
             content.querySelector(".admin-status").remove();
             if (!products.length) content.append(el("p", "admin-status", "Ainda não há produtos cadastrados."));
