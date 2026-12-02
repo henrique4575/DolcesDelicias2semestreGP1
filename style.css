@@ -1,5 +1,5 @@
 /* Estilos do conteúdo da página inicial */
-.home { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+.home { flex: 1 0 auto; width: 100%; max-width: 1100px; margin: 25px auto; padding: 0 20px; }
 .banner { display: flex; align-items: center; gap: 30px; }
 .banner > div { flex: 1; }
 .banner h1 { font-family: Georgia, serif; font-size: 40px; }
@@ -114,38 +114,43 @@
   font-size: 20px;
 }
 
-@media (max-width: 700px) {
-  .conteudo-redes {
-    grid-template-columns: 2fr 1fr;
-    gap: 8px;
-  }
-
-  .fotos-instagram {
-    gap: 4px;
-  }
-
-  .fotos-instagram img {
-    height: 55px;
-  }
-
-  .caixa-instagram {
-    padding: 9px;
-  }
-
-  .caixa-instagram h3 {
-    font-size: 11px;
-  }
-
-  .caixa-instagram p {
-    font-size: 8px;
-  }
-
-  .caixa-instagram .botao {
-    font-size: 9px;
-    padding: 7px 4px;
-  }
+@media (max-width: 820px) {
+  .home { max-width: none; margin: 18px auto 24px; padding: 0 20px; }
+  .banner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .banner h1 { margin: 10px 0; font-size: clamp(30px, 7vw, 42px); line-height: 1.1; }
+  .banner p { font-size: 16px; }
+  .foto-banner { width: 100%; height: clamp(220px, 50vw, 360px); }
+  .destaques, .redes { margin-top: 24px; }
+  .lista-destaques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .produto { min-width: 0; }
+  .produto img { float: none; width: 100%; height: clamp(90px, 20vw, 140px); margin: 0 0 4px; }
+  .conteudo-redes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fotos-instagram { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .fotos-instagram img { height: clamp(90px, 22vw, 145px); }
+  .caixa-instagram { padding: 18px; }
+  .caixa-instagram h3 { font-size: 18px; }
+  .caixa-instagram p { font-size: 15px; }
+  .caixa-instagram .botao { font-size: 14px; padding: 10px 12px; }
+  .vantagens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .vantagem { justify-content: flex-start; }
 }
-@media (max-width: 400px) {
-  .foto-banner { width: 38%; height: 150px; }
-  .banner h1 { font-size: 22px; }
+
+@media (max-width: 480px) {
+  .home { margin-top: 14px; padding: 0 14px; }
+  .banner { gap: 14px; }
+  .banner h1 { font-size: clamp(28px, 8vw, 34px); }
+  .banner p { font-size: 15px; }
+  .foto-banner { height: 215px; }
+  .lista-destaques { gap: 8px; }
+  .produto { padding: 7px; font-size: 14px; }
+  .produto img { height: 88px; }
+  .produto strong { margin-top: 5px; }
+  .produto span { font-size: 11px; }
+  .fotos-instagram { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .fotos-instagram img { height: 96px; }
+  .caixa-instagram { padding: 15px; }
+  .vantagens { gap: 10px 8px; }
+  .vantagem { gap: 6px; }
+  .vantagem p { font-size: 10px; }
+  .icone-vantagem { width: 32px; height: 32px; font-size: 17px; }
 }
