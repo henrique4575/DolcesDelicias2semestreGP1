@@ -22,12 +22,13 @@ function animar(elemento, classe) {
 
 function atualizarBotoesProdutos() {
     const carrinho = lerCarrinho();
-    document.querySelectorAll(".cardP .adicionar").forEach(function (botao) {
-        const card = botao.closest(".cardP");
+    document.querySelectorAll(".cardP").forEach(function (card) {
         const id = card?.dataset.id || card?.querySelector(".nomeproduto")?.textContent.trim();
         const produto = carrinho.find(item => item.id === id);
-        const texto = botao.querySelector("strong") || botao;
-        texto.textContent = produto ? `Adicionado (${produto.quantidade})` : "+ Adicionar ao carrinho";
+        const count = card.querySelector(".product-quantity-value");
+        const decrease = card.querySelector('[data-product-action="decrease"]');
+        if (count) count.textContent = String(produto ? produto.quantidade : 0);
+        if (decrease) decrease.disabled = !produto || produto.quantidade <= 0;
     });
 }
 
@@ -35,26 +36,33 @@ window.atualizarBotoesProdutos = atualizarBotoesProdutos;
 window.addEventListener("storage", atualizarBotoesProdutos);
 
 document.addEventListener("click", function (evento) {
-    const botao = evento.target.closest(".cardP .adicionar");
+    const botao = evento.target.closest(".cardP [data-product-action]");
     if (!botao) return;
 
     const card = botao.closest(".cardP");
-    const texto = botao.querySelector("strong") || botao;
     const nome = card.querySelector(".nomeproduto").textContent.trim();
     const imagem = card.querySelector(".imagemprodutos")?.getAttribute("src") || PRODUTO_IMAGEM_PADRAO;
     const preco = Number(card.dataset.preco || card.querySelector(".preco").textContent.replace("R$", "").replace(",", ".").trim());
     const id = card.dataset.id || nome;
     const carrinho = lerCarrinho();
-    const produto = carrinho.find(item => item.id === id);
+    const index = carrinho.findIndex(item => item.id === id);
+    const produto = index >= 0 ? carrinho[index] : null;
 
-    if (produto) produto.quantidade++;
-    else carrinho.push({ id, nome, preco, imagem, quantidade: 1 });
+    if (botao.dataset.productAction === "increase") {
+        if (produto) produto.quantidade++;
+        else carrinho.push({ id, nome, preco, imagem, quantidade: 1 });
+    } else if (produto) {
+        produto.quantidade--;
+        if (produto.quantidade <= 0) carrinho.splice(index, 1);
+    }
 
     salvarCarrinho(carrinho);
-    const itemAtualizado = carrinho.find(item => item.id === id);
-    texto.textContent = `Adicionado (${itemAtualizado.quantidade})`;
-    animar(botao, "animar-botao");
-    animar(document.querySelector(".cart-img"), "animar-carrinho");
+    atualizarBotoesProdutos();
+    if (botao.dataset.productAction === "increase") {
+        animar(botao, "animar-botao");
+        animar(document.querySelector(".cart-img"), "animar-carrinho");
+        const itemAtualizado = carrinho.find(item => item.id === id);
+        window.dispatchEvent(new CustomEvent("dolce:produto-adicionado", { detail: { nome, quantidade: itemAtualizado.quantidade } }));
+    }
     window.dispatchEvent(new CustomEvent("dolce:carrinho-atualizado"));
-    window.dispatchEvent(new CustomEvent("dolce:produto-adicionado", { detail: { nome, quantidade: itemAtualizado.quantidade } }));
 });

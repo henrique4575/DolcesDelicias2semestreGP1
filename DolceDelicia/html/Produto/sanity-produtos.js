@@ -34,12 +34,21 @@
         const name = el("h2", "nomeproduto", product.nome);
         const price = el("div", "preco");
         price.append(el("strong", "", formatPrice(product.preco)));
-        const add = el("button", "adicionar");
-        add.type = "button";
-        add.append(el("strong", "", "+ Adicionar ao carrinho"));
+        const quantity = el("div", "product-quantity");
+        const decrease = el("button", "quantity-stepper", "−");
+        decrease.type = "button";
+        decrease.dataset.productAction = "decrease";
+        decrease.setAttribute("aria-label", `Diminuir quantidade de ${product.nome}`);
+        const count = el("span", "product-quantity-value", "0");
+        count.setAttribute("aria-live", "polite");
+        const increase = el("button", "quantity-stepper", "+");
+        increase.type = "button";
+        increase.dataset.productAction = "increase";
+        increase.setAttribute("aria-label", `Adicionar uma unidade de ${product.nome} ao carrinho`);
+        quantity.append(decrease, count, increase);
         card.append(image, name);
         if (product.descricao) card.append(el("p", "descricao-produto", product.descricao));
-        card.append(price, add);
+        card.append(price, quantity);
         return card;
     }
 
