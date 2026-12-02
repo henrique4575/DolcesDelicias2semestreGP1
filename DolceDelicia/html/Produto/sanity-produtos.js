@@ -212,9 +212,14 @@
         panel.append(content);
         try {
             const response = await fetch(adminQueryUrl, { cache: "no-store" });
-            if (!response.ok) throw new Error(`Não foi possível atualizar a lista no Sanity (HTTP ${response.status}).`);
-            const data = await response.json();
-            if (data.error) throw new Error(data.error.description || data.error.message || "O Sanity não conseguiu carregar os produtos.");
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const apiError = typeof data.error === "string"
+                    ? data.error
+                    : data.error?.description || data.error?.message || data.message;
+                throw new Error(apiError || `Não foi possível atualizar a lista no Sanity (HTTP ${response.status}).`);
+            }
+            if (data.error) throw new Error(typeof data.error === "string" ? data.error : data.error.description || data.error.message || "O Sanity não conseguiu carregar os produtos.");
             const products = data.result || [];
             content.querySelector(".admin-status").remove();
             if (!products.length) content.append(el("p", "admin-status", "Ainda não há produtos cadastrados."));
@@ -238,7 +243,10 @@
                 row.append(details, edit, remove);
                 content.append(row);
             });
-        } catch (error) { showMessage(content, error.message, true); }
+        } catch (error) {
+            content.querySelector(".admin-status")?.remove();
+            showMessage(content, error.message, true);
+        }
     }
 
     function renderProductForm(panel, product) {
