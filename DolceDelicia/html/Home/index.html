@@ -1,89 +1,168 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dolce Delícia</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../global/cssGlobal/styleglobal.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dolce Delícia | Início</title>
+  <link rel="stylesheet" href="../global/cssGlobal/styleglobal.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="inicio">
-    <div class="overlay" id="overlay"></div>
-    <aside class="drawer" id="drawer" aria-hidden="true">
-        <button class="drawer-close" id="drawerClose" aria-label="Fechar menu">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
-        <nav class="drawer-menu">
-            <a href="index.html" class="drawer-link" data-page="inicio">Início</a>
-            <a href="../Produto/index.html" class="drawer-link" data-page="produtos">Produtos</a>
-            <a href="../Unidades/index.html" class="drawer-link" data-page="unidades">Unidades</a>
-            <a href="../Contato/index.html" class="drawer-link" data-page="contato">Contato</a>
-            <a href="../Duvidas/index.html" class="drawer-link" data-page="duvidas">Dúvidas</a>
-        </nav>
-        <div class="drawer-footer">
-            <button class="btn-login drawer-btn-login">Login ADM</button>
-        </div>
-    </aside>
-    <!-- CABEÇALHO -->
-    <header class="navbar">
-        <div class="navbar-logo">
-            <img
-                src="../../global/imgGlobal/logo.png"
-                alt="Dolce Delícia"
-                class="logo-img">
-        </div>
-        <nav class="navbar-menu">
-            <a href="index.html" class="nav-link" data-page="inicio">Início</a>
-            <a href="../Produto/index.html" class="nav-link" data-page="produtos">Produtos</a>
-            <a href="../Unidades/index.html" class="nav-link" data-page="unidades">Unidades</a>
-            <a href="../Contato/index.html" class="nav-link" data-page="contato">Contato</a>
-            <a href="../Duvidas/index.html" class="nav-link" data-page="duvidas">Dúvidas</a>
-        </nav>
-        <div class="navbar-actions">
-            <button class="btn-login btn-login-desktop">
-                Login ADM
-            </button>
-            <a href="../carinho/carrinho.html" class="cart-icon">
-                <img
-                    src="../../global/imgGlobal/carrinho.png"
-                    alt="Carrinho"
-                    class="cart-img">
-            </a>
-            <!-- Botão mobile -->
-            <button
-                class="hamburger"
-                id="hamburger"
-                aria-label="Abrir menu"
-                aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
-    <!-- CONTEÚDO -->
-    <main class="main-content">
-         <h1>Home</h1>
-    </main>
-    <!-- RODAPÉ -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-logo-col">
-                <img
-                    src="../../global/imgGlobal/logo.png"
-                    alt="Dolce Delícia"
-                    class="footer-logo">
-                <div class="footer-social">
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fechar menu">×</button>
+    <nav class="drawer-menu">
+      <a href="index.html" class="drawer-link" data-page="inicio">Início</a>
+      <a href="../Produto/index.html" class="drawer-link" data-page="produtos">Produtos</a>
+      <a href="../Unidades/index.html" class="drawer-link" data-page="unidades">Unidades</a>
+      <a href="../historia/index.html" class="drawer-link" data-page="historia">História</a>
+      <a href="../Contato/index.html" class="drawer-link" data-page="contato">Contato</a>
+      <a href="../Duvidas/index.html" class="drawer-link" data-page="duvidas">Dúvidas</a>
+    </nav>
+    <button class="btn-login drawer-btn-login">Login ADM</button>
+  </aside>
+
+  <header class="navbar">
+    <div class="navbar-logo">
+      <img src="../../html/global/imgGlobal/logo.png" alt="Dolce Delícia" class="logo-img">
+    </div>
+
+    <nav class="navbar-menu">
+      <a href="index.html" class="nav-link" data-page="inicio">Início</a>
+      <a href="../Produto/index.html" class="nav-link" data-page="produtos">Produtos</a>
+      <a href="../Unidades/index.html" class="nav-link" data-page="unidades">Unidades</a>
+      <a href="../historia/index.html" class="nav-link" data-page="historia">História</a>
+      <a href="../Contato/index.html" class="nav-link" data-page="contato">Contato</a>
+      <a href="../Duvidas/index.html" class="nav-link" data-page="duvidas">Dúvidas</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <button class="btn-login btn-login-desktop">Login ADM</button>
+      <a href="../carinho/carrinho.html" class="cart-icon">
+        <img src="../../html/global/imgGlobal/carrinho.png" alt="Carrinho" class="cart-img">
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="home">
+    <section class="banner">
+      <div>
+        <p class="etiqueta">📍 Feito com amor em Toledo</p>
+        <h1>Doces e salgados artesanais com receita de família</h1>
+        <p>Brigadeiros, salgadinhos, congelados e kits para festa, sempre fresquinhos e com entrega em Toledo.</p>
+
+        <a class="botao vermelho"
+           href="https://wa.me/5545998064748"
+           target="_blank"
+           rel="noopener noreferrer">
+          Pedir pelo WhatsApp
+        </a>
+
+        <a class="botao amarelo" href="../Produto/index.html">Ver produtos</a>
+      </div>
+
+      <img class="foto-banner" src="img/bancada.jpg" alt="Bancada da Dolce Delícia">
+    </section>
+
+    <section class="destaques">
+      <h2>Nossos Destaques</h2>
+
+      <div class="lista-destaques">
+        <a class="produto" href="../Produto/index.html">
+          <img src="img/doceArtesanais.png" alt="Doces artesanais">
+          <strong>Doces Artesanais</strong>
+          <span>Ver opções →</span>
+        </a>
+
+        <a class="produto" href="../Produto/index.html">
+          <img src="img/salgadosArtesanais.png" alt="Salgados artesanais">
+          <strong>Salgados Artesanais</strong>
+          <span>Ver opções →</span>
+        </a>
+
+        <a class="produto" href="../Produto/index.html">
+          <img src="img/salgadoCongelado.png" alt="Salgado congelado">
+          <strong>Congelados</strong>
+          <span>Ver opções →</span>
+        </a>
+
+        <a class="produto" href="../Produto/index.html">
+          <img src="img/kitfesta.png" alt="Kit para festa">
+          <strong>Kits de Festa</strong>
+          <span>Ver opções →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="redes">
+  <div class="titulo-redes">
+    <h2>◎ Redes Sociais</h2>
+    <p>Confira nossas delícias e fique com água na boca!</p>
+  </div>
+
+  <div class="conteudo-redes">
+    <div class="fotos-instagram">
+      <img src="img/img1.png" alt="Foto do Instagram 1">
+      <img src="img/img2.png" alt="Foto do Instagram 2">
+      <img src="img/img3.png" alt="Foto do Instagram 3">
+      <img src="img/img4.png" alt="Foto do Instagram 4">
+      <img src="img/img5.png" alt="Foto do Instagram 5">
+      <img src="img/img6.png" alt="Foto do Instagram 6">
+      <img src="img/img7.png" alt="Foto do Instagram 7">
+      <img src="img/img8.png" alt="Foto do Instagram 8">
+      <img src="img/img9.png" alt="Foto do Instagram 9">
+      <img src="img/img10.png" alt="Foto do Instagram 10">
+      <img src="img/img11.png" alt="Foto do Instagram 11">
+      <img src="img/img12.png" alt="Foto do Instagram 12">
+    </div>
+
+    <div class="caixa-instagram">
+      <div class="icone-coracao">♥</div>
+      <h3>Acompanhe a <strong>DOLCE DELÍCIAS</strong> nas redes sociais</h3>
+      <p>Novidades, promoções, bastidores e muito conteúdo doce esperando por você!</p>
+      <a class="botao vermelho"
+         href="https://www.instagram.com/dolcedeliciasoficial/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Ver nosso Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="vantagens">
+  <div class="vantagem">
+    <span class="icone-vantagem">▧</span>
+    <p><strong>Doces feitos</strong><br>especialmente para você</p>
+  </div>
+
+  <div class="vantagem">
+    <span class="icone-vantagem">♥</span>
+    <p><strong>Feito com</strong><br>amor!</p>
+  </div>
+
+  <div class="vantagem">
+    <span class="icone-vantagem">♧</span>
+    <p><strong>Ingredientes</strong><br>frescos todos os dias</p>
+  </div>
+
+  <div class="vantagem">
+    <span class="icone-vantagem">♨</span>
+    <p><strong>Entrega</strong><br>em Toledo</p>
+  </div>
+</section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo-col">
+        <img src="../../html/global/imgGlobal/logo.png" alt="Dolce Delícia" class="footer-logo">
+
+        <div class="footer-social">
                   <a href="https://wa.me/5545998064748" target="_blank" rel="noopener noreferrer" class="social-link whatsapp" aria-label="WhatsApp">
                         <svg viewBox="0 0 24 24" fill="currentColor">
                             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/>
@@ -100,34 +179,25 @@
                         </svg>
                     </a>
               </div>
-            </div>
-            <div class="footer-contato">
-                <p class="footer-title">
-                    Contato
-                </p>
-                <p class="footer-item">
-                    <span class="footer-icon">📞</span>
-                    (45) 99806-4748
-                </p>
-                <p class="footer-item">
-                    <span class="footer-icon">✉</span>
-                    dolce.dolce@hotmail.com
-                </p>
-            </div>
-            <div class="footer-slogan">
-                <p>
-                    "O sabor completo para todos os momentos do seu dia."
-                </p>
-            </div>
-        </div>
-    </footer>
-    <!-- Copyright -->
-    <div class="copyright-bar">
-        <p>
-            © 2026 Dolce Delícia. Todos os direitos reservados.
-        </p>
+      </div>
+
+      <div class="footer-contato">
+        <p class="footer-title">Contato</p>
+        <p class="footer-item">(45) 99806-4748</p>
+        <p class="footer-item">dolce.dolce@hotmail.com</p>
+      </div>
+
+      <div class="footer-slogan">
+        <p>"O sabor completo para todos os momentos do seu dia."</p>
+      </div>
     </div>
-    <script src="script.js"></script>
-    <script src="../../global/jsGlobal/scriptglobal.js"></script>
+  </footer>
+
+  <div class="copyright-bar">
+    <p>© 2026 Dolce Delícia. Todos os direitos reservados.</p>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="../global/jsGlobal/scriptglobal.js"></script>
 </body>
 </html>

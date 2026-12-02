@@ -6,17 +6,18 @@
 <title>Nossa História | Dolce Delícias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global/cssGlobal/styleglobal.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="historia">
 <header>
  <div class="bar">
-  <a class="logo" href="#"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
+  <a class="logo" href="../Home/index.html"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
   <nav aria-label="Principal">
-   <a href="#">Início</a><a href="#">Produtos</a><a href="#">Unidades</a><a href="#" aria-current="page">História</a><a href="#contato">Contato</a><a href="#">Dúvidas</a>
+   <a class="nav-link" data-page="inicio" href="../Home/index.html">Início</a><a class="nav-link" data-page="produtos" href="../Produto/index.html">Produtos</a><a class="nav-link" data-page="unidades" href="../Unidades/index.html">Unidades</a><a class="nav-link" data-page="historia" href="index.html" aria-current="page">História</a><a class="nav-link" data-page="contato" href="../Contato/index.html">Contato</a><a class="nav-link" data-page="duvidas" href="../Duvidas/index.html">Dúvidas</a>
    <a class="login" href="#"><img src="assets/icons/user.svg" alt="">Login ADM</a>
   </nav>
-  <a class="cart" href="#" aria-label="Carrinho"><img src="assets/icons/cart.svg" alt=""></a>
+  <a class="cart" href="../carinho/carrinho.html" aria-label="Carrinho"><img src="assets/icons/cart.svg" alt=""></a>
  </div>
 </header>
 
@@ -91,7 +92,7 @@
 <footer id="contato">
  <div class="foot">
   <div class="foot-brand">
-   <a class="logo" href="#"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
+   <a class="logo" href="../Home/index.html"><img src="assets/images/logo-dolce-delicias.png" alt="Dolce Delícias"></a>
    <div class="social">
     <a href="#" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt=""></a>
     <a href="#" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a>
@@ -104,5 +105,6 @@
  <div class="copy">© 2026 Dolce Delícia. Todos os direitos reservados.</div>
 </footer>
 <script src="js/script.js"></script>
+<script src="../global/jsGlobal/scriptglobal.js"></script>
 </body>
 </html>

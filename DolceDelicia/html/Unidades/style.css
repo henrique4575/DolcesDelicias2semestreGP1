@@ -1,0 +1,41 @@
+/* Estilos da página de unidades */
+.unidades { max-width: 1000px; margin: 25px auto; padding: 0 20px; }
+.apresentacao { display: flex; align-items: center; gap: 25px; }
+.apresentacao > div { flex: 1; }
+.apresentacao h1 { font-family: Georgia, serif; font-size: 38px; }
+.apresentacao p { line-height: 1.5; }
+.etiqueta { display: inline-block; padding: 8px 12px; border-radius: 20px; background: #ffedcf; }
+.mapa { height: 240px; position: relative; border-radius: 12px; background-color: #e8e5d8; background-image: linear-gradient(30deg, transparent 47%, white 48%, white 52%, transparent 53%), linear-gradient(120deg, transparent 46%, #cce4e3 47%, #cce4e3 52%, transparent 53%); }
+.pino { position: absolute; padding: 5px; background: white; border-radius: 8px; font-size: 12px; }
+.pino1 { top: 30%; left: 25%; }
+.pino2 { top: 20%; right: 15%; }
+.pino3 { bottom: 20%; left: 55%; }
+.lista-unidades { margin-top: 25px; }
+.lista-unidades h2 { font-family: Georgia, serif; }
+.unidade { display: flex; align-items: center; gap: 15px; margin: 10px 0; padding: 10px; border: 1px solid #f2d7b5; border-radius: 10px; background: #fffaf2; }
+.unidade > img { width: 230px; height: 115px; object-fit: cover; border-radius: 8px; }
+.unidade > div:nth-child(2) { flex: 1; }
+.unidade h3 { font-family: Georgia, serif; margin: 5px 0; }
+.unidade p { font-size: 13px; line-height: 1.5; }
+.botoes { width: 175px; }
+.botao { display: block; padding: 9px; margin: 6px 0; border-radius: 7px; text-align: center; text-decoration: none; font-size: 12px; font-weight: bold; }
+.amarelo { color: #38291a; background: #ffedcf; }
+.vermelho { color: white; background: #ed252c; }
+.aviso-evento { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 15px 0; padding: 12px; border: 1px solid #f2d7b5; border-radius: 10px; }
+.aviso-evento h3, .aviso-evento p { margin: 5px; }
+.footer-social { display: flex; gap: 8px; }
+.footer-social .social-link { width: 28px; height: 28px; display: inline-flex; justify-content: center; align-items: center; border-radius: 50%; color: white; text-decoration: none; font-weight: bold; }
+.footer-social .whatsapp { background: #19b85a; }
+.footer-social .instagram { background: #d83b75; }
+.footer-social .facebook { background: #1877f2; }
+@media (max-width: 700px) {
+  .unidades { padding: 0 12px; }
+  .apresentacao h1 { font-size: 27px; }
+  .mapa { height: 180px; }
+  .unidade { flex-wrap: wrap; }
+  .unidade > img { width: 38%; height: 100px; }
+  .unidade > div:nth-child(2) { min-width: 50%; }
+  .botoes { display: flex; width: 100%; gap: 8px; }
+  .botoes .botao { flex: 1; }
+  .aviso-evento { flex-wrap: wrap; }
+}

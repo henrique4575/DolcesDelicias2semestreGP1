@@ -1,0 +1,151 @@
+/* Estilos do conteúdo da página inicial */
+.home { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+.banner { display: flex; align-items: center; gap: 30px; }
+.banner > div { flex: 1; }
+.banner h1 { font-family: Georgia, serif; font-size: 40px; }
+.banner p { line-height: 1.5; }
+.etiqueta { display: inline-block; background: #ffedcf; padding: 8px 12px; border-radius: 20px; }
+.foto-banner { width: 43%; height: 300px; object-fit: cover; border-radius: 15px; }
+.botao { display: inline-block; padding: 10px 14px; margin: 5px 5px 5px 0; border-radius: 8px; text-decoration: none; font-weight: bold; }
+.vermelho { background: #ed252c; color: white; }
+.amarelo { background: #ffedcf; color: #33271e; }
+.destaques, .redes { margin-top: 28px; }
+.home h2 { font-family: Georgia, serif; }
+.lista-destaques { display: flex; gap: 12px; }
+.produto { flex: 1; padding: 8px; border: 1px solid #f2d7b5; border-radius: 10px; color: #211b18; text-decoration: none; background: #fffaf2; }
+.produto img { width: 70px; height: 65px; object-fit: cover; float: left; margin-right: 8px; border-radius: 7px; }
+.produto strong, .produto span { display: block; margin-top: 8px; }
+.produto span { color: #ed252c; font-size: 12px; }
+.titulo-redes p { margin-top: -8px; }
+.conteudo-redes {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+.fotos-instagram {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.fotos-instagram img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.caixa-instagram {
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid #f2d7b5;
+  border-radius: 10px;
+  background: #fffaf2;
+  color: #211b18;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.caixa-instagram h3 {
+  margin: 10px 0;
+  line-height: 1.35;
+}
+
+.caixa-instagram h3 strong {
+  color: #ed252c;
+}
+
+.caixa-instagram p {
+  line-height: 1.5;
+}
+
+.caixa-instagram .botao {
+  text-align: center;
+}
+
+.icone-coracao {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #ff5260;
+  color: white;
+  font-size: 20px;
+}
+
+.vantagens {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #f2d7b5;
+}
+
+.vantagem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vantagem p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.icone-vantagem {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #fff0d7;
+  color: #ed252c;
+  font-size: 20px;
+}
+
+@media (max-width: 700px) {
+  .conteudo-redes {
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+  }
+
+  .fotos-instagram {
+    gap: 4px;
+  }
+
+  .fotos-instagram img {
+    height: 55px;
+  }
+
+  .caixa-instagram {
+    padding: 9px;
+  }
+
+  .caixa-instagram h3 {
+    font-size: 11px;
+  }
+
+  .caixa-instagram p {
+    font-size: 8px;
+  }
+
+  .caixa-instagram .botao {
+    font-size: 9px;
+    padding: 7px 4px;
+  }
+}
+@media (max-width: 400px) {
+  .foto-banner { width: 38%; height: 150px; }
+  .banner h1 { font-size: 22px; }
+}
