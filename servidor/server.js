@@ -207,7 +207,8 @@ async function updateProduct(id, req, res) {
   delete product._id;
   delete product._type;
   const patch = { id, set: product };
-  if (body.imagemAssetId) patch.unset = ["imagemUrl"];
+  if (String(body.removerImagem) === "true") patch.unset = ["imagem", "imagemUrl"];
+  else if (body.imagemAssetId) patch.unset = ["imagemUrl"];
   else if (String(body.imagemUrl || "").trim()) patch.unset = ["imagem"];
   const result = await sanityMutation([{ patch }]);
   return send(res, 200, { id, result });

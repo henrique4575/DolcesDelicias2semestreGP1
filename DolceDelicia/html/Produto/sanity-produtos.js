@@ -268,11 +268,29 @@
         imagePreview.alt = product?.nome ? `Imagem atual de ${product.nome}` : "Prévia da imagem escolhida";
         imagePreview.hidden = !product?.imagemUrl;
         if (product?.imagemUrl) imagePreview.src = product.imagemUrl;
+        const removeImage = el("button", "admin-secondary admin-remove-image", "Remover imagem");
+        removeImage.type = "button";
+        removeImage.hidden = !product?.imagemUrl;
+        const clearImage = el("input", "");
+        clearImage.type = "hidden";
+        clearImage.name = "removerImagem";
+        clearImage.value = "false";
+        removeImage.addEventListener("click", () => {
+            imageInput.value = "";
+            imagePreview.removeAttribute("src");
+            imagePreview.hidden = true;
+            removeImage.hidden = true;
+            imageAssetId.value = "";
+            legacyImageUrl.value = "";
+            clearImage.value = "true";
+        });
         imageInput.addEventListener("change", () => {
             const file = imageInput.files?.[0];
             if (!file) return;
             imagePreview.src = URL.createObjectURL(file);
             imagePreview.hidden = false;
+            removeImage.hidden = false;
+            clearImage.value = "false";
         });
         imageLabel.append(imageInput);
         const imageAssetId = el("input", "");
@@ -283,7 +301,7 @@
         legacyImageUrl.type = "hidden";
         legacyImageUrl.name = "imagemUrl";
         legacyImageUrl.value = product?.imagemAssetId ? "" : (product?.imagemUrl || "");
-        form.append(imageLabel, imagePreview, imageAssetId, legacyImageUrl);
+        form.append(imageLabel, imagePreview, removeImage, clearImage, imageAssetId, legacyImageUrl);
         const locationLabel = el("label", "", "Unidade");
         const select = el("select", "");
         select.name = "unidade";
@@ -321,6 +339,7 @@
                     });
                     body.imagemAssetId = upload.assetId;
                     body.imagemUrl = "";
+                    body.removerImagem = false;
                 }
                 await api(product ? `/api/products/${encodeURIComponent(product._id)}` : "/api/products", {
                     method: product ? "PATCH" : "POST", body: JSON.stringify(body)
